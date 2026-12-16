@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ReachGate: Call Mom to Unlock</title>
+<style>
+  :root {
+    --canvas: #F6F3EC; --surface: #FFFFFF; --ink: #161513;
+    --muted: #66615A; --hairline: #DDD6C9; --terracotta: #C85A32; --sage: #3B7A57;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    background: var(--canvas); color: var(--ink); line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 56px 24px 80px; }
+  .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--terracotta); }
+  h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.12; letter-spacing: -0.025em; margin: 12px 0 18px; }
+  .lead { font-size: 18px; color: var(--muted); margin-bottom: 32px; }
+  .card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 20px; padding: 26px; margin-bottom: 20px; }
+  .card h2 { font-size: 19px; margin-bottom: 10px; }
+  .card p, .card li { color: var(--muted); font-size: 15px; }
+  .card ul { padding-left: 18px; display: grid; gap: 8px; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: var(--canvas); padding: 2px 6px; border-radius: 6px; color: var(--ink); }
+  nav { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--hairline); font-size: 14px; }
+  a { color: var(--terracotta); font-weight: 600; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">REACHGATE · IOS</div>
+    <h1>Stay close to the people you care about—before you scroll.</h1>
+    <p class="lead">ReachGate locks distracting apps until you send a real text, phone call, or voice note to someone in your Inner Circle—with a 3-bullet “Ask About” memory card on every reach.</p>
+
+    <section class="card">
+      <h2>100% On-Device &amp; Private</h2>
+      <ul>
+        <li>Zero accounts, zero cloud servers, zero contact uploads.</li>
+        <li>Uses Apple's native Screen Time (<code>FamilyControls</code>), Messages, CallKit, and one-off Contact Picker.</li>
+        <li>Built-in Quiet Hours (10 PM – 8 AM) and a 15-second Emergency Unlock.</li>
+      </ul>
+    </section>
+
+    <nav>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="support.html">Support &amp; FAQ</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple Standard EULA)</a>
+    </nav>
+  </main>
+</body>
+</html>
