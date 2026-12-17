@@ -7,7 +7,7 @@
 <style>
   :root {
     --canvas: #F6F3EC; --surface: #FFFFFF; --ink: #161513;
-    --muted: #66615A; --hairline: #DDD6C9; --terracotta: #C85A32;
+    --muted: #66615A; --hairline: #DDD6C9; --terracotta: #C85A32; --sage: #3B7A57;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; background: var(--canvas); color: var(--ink); line-height: 1.65; }
@@ -24,13 +24,17 @@
     background: var(--canvas); border: 1px solid var(--hairline);
     border-radius: 10px; padding: 10px 12px;
   }
-  textarea { min-height: 100px; resize: vertical; }
+  textarea { min-height: 110px; resize: vertical; }
   button {
     margin-top: 16px; background: var(--terracotta); color: #FFFFFF;
     border: 0; border-radius: 12px; padding: 12px 18px;
     font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
   }
-  button:hover { opacity: 0.92; }
+  button:disabled { opacity: 0.6; cursor: wait; }
+  button:hover:not(:disabled) { opacity: 0.92; }
+  .status { font-size: 14px; font-weight: 500; margin-top: 12px; display: none; }
+  .status.ok { color: var(--sage); display: block; }
+  .status.err { color: var(--terracotta); display: block; }
   .note { font-size: 13px; color: var(--muted); margin-top: 10px; }
   a { color: var(--terracotta); font-weight: 600; text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -57,9 +61,17 @@
     </section>
 
     <section class="card">
-      <h2>Submit a Support Request</h2>
-      <p>Fill out the form below to open a support ticket on our <a href="https://github.com/juejue-byte/reachgate-site/issues">ReachGate Support Tracker</a>.</p>
-      <form id="support-form">
+      <h2>Contact Support</h2>
+      <p>Send a message below and we'll follow up at the email you provide. No account required.</p>
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="22474bc3-3b7b-4eb6-ac8c-f58f72166434" />
+        <input type="hidden" name="from_name" value="ReachGate Support" />
+        <input type="hidden" name="app" value="ReachGate (iOS)" />
+        <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
+
+        <label for="email">Your Email (so we can reply)</label>
+        <input id="email" name="email" type="email" required placeholder="you@example.com" />
+
         <label for="topic">Topic</label>
         <select id="topic" name="topic">
           <option value="Screen Time / App Shields">Screen Time / App Shields</option>
@@ -68,14 +80,15 @@
           <option value="Feature Request / Other">Feature Request / Other</option>
         </select>
 
-        <label for="summary">Subject</label>
-        <input id="summary" name="summary" type="text" required placeholder="Brief summary of your question or issue" />
+        <label for="subject-input">Subject</label>
+        <input id="subject-input" type="text" required placeholder="Brief summary of your question or issue" />
 
-        <label for="details">Details</label>
-        <textarea id="details" name="details" required placeholder="Please include your iPhone model and iOS version if reporting a bug."></textarea>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required placeholder="Please include your iPhone model and iOS version if reporting a bug."></textarea>
 
-        <button type="submit">Continue to Support Ticket</button>
-        <p class="note">Opens your pre-filled ticket on GitHub Issues (GitHub account required to submit).</p>
+        <button id="submit-btn" type="submit">Send Support Request</button>
+        <p id="form-status" class="status" role="status" aria-live="polite"></p>
+        <p class="note">Prefer public issue tracking? Open a ticket on the <a href="https://github.com/juejue-byte/reachgate-site/issues">ReachGate Support Tracker</a>.</p>
       </form>
     </section>
 
@@ -83,17 +96,46 @@
   </main>
 
   <script>
-    document.getElementById("support-form").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var topic = document.getElementById("topic").value;
-      var summary = document.getElementById("summary").value.trim();
-      var details = document.getElementById("details").value.trim();
-      var title = "[" + topic + "] " + summary;
-      var body = "**Topic:** " + topic + "\n\n**Details:**\n" + details;
-      var url = "https://github.com/juejue-byte/reachgate-site/issues/new?title="
-        + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
-      window.open(url, "_blank", "noopener");
-    });
+    (function () {
+      var form = document.getElementById("support-form");
+      var btn = document.getElementById("submit-btn");
+      var statusEl = document.getElementById("form-status");
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+        statusEl.className = "status";
+        statusEl.textContent = "";
+
+        var topic = document.getElementById("topic").value;
+        var summary = document.getElementById("subject-input").value.trim();
+        var data = new FormData(form);
+        data.append("subject", "[ReachGate] " + topic + ": " + summary);
+
+        try {
+          var res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: data,
+            headers: { "Accept": "application/json" }
+          });
+          var json = await res.json();
+          if (res.ok && json.success) {
+            statusEl.textContent = "Thanks — your message has been sent. We'll reply to your email soon.";
+            statusEl.className = "status ok";
+            form.reset();
+          } else {
+            throw new Error(json.message || "Submission failed");
+          }
+        } catch (err) {
+          statusEl.textContent = "Couldn't send right now. Please try again or post on the ReachGate Support Tracker link below.";
+          statusEl.className = "status err";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Send Support Request";
+        }
+      });
+    })();
   </script>
 </body>
 </html>
