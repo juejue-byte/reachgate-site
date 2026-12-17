@@ -18,6 +18,20 @@
   h2 { font-size: 17px; margin-bottom: 6px; }
   p { font-size: 15px; color: var(--muted); margin-bottom: 8px; }
   p:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin: 14px 0 6px; }
+  input, select, textarea {
+    width: 100%; font: inherit; font-size: 15px; color: var(--ink);
+    background: var(--canvas); border: 1px solid var(--hairline);
+    border-radius: 10px; padding: 10px 12px;
+  }
+  textarea { min-height: 100px; resize: vertical; }
+  button {
+    margin-top: 16px; background: var(--terracotta); color: #FFFFFF;
+    border: 0; border-radius: 12px; padding: 12px 18px;
+    font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  button:hover { opacity: 0.92; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 10px; }
   a { color: var(--terracotta); font-weight: 600; text-decoration: none; }
   a:hover { text-decoration: underline; }
 </style>
@@ -43,11 +57,43 @@
     </section>
 
     <section class="card">
-      <h2>Need more help?</h2>
-      <p>Open a support ticket anytime on our <a href="https://github.com/juejue-byte/reachgate-site/issues">ReachGate Support Tracker</a> or email <a href="mailto:support@juejuebyte.com">support@juejuebyte.com</a> and we'll respond within 24 hours.</p>
+      <h2>Submit a Support Request</h2>
+      <p>Fill out the form below to open a support ticket on our <a href="https://github.com/juejue-byte/reachgate-site/issues">ReachGate Support Tracker</a>.</p>
+      <form id="support-form">
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic">
+          <option value="Screen Time / App Shields">Screen Time / App Shields</option>
+          <option value="Subscriptions &amp; Restore Purchases">Subscriptions &amp; Restore Purchases</option>
+          <option value="Bug Report">Bug Report</option>
+          <option value="Feature Request / Other">Feature Request / Other</option>
+        </select>
+
+        <label for="summary">Subject</label>
+        <input id="summary" name="summary" type="text" required placeholder="Brief summary of your question or issue" />
+
+        <label for="details">Details</label>
+        <textarea id="details" name="details" required placeholder="Please include your iPhone model and iOS version if reporting a bug."></textarea>
+
+        <button type="submit">Continue to Support Ticket</button>
+        <p class="note">Opens your pre-filled ticket on GitHub Issues (GitHub account required to submit).</p>
+      </form>
     </section>
 
     <p style="margin-top:24px;"><a href="index.html">← Back to ReachGate</a> · <a href="privacy.html">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple Standard EULA)</a></p>
   </main>
+
+  <script>
+    document.getElementById("support-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var topic = document.getElementById("topic").value;
+      var summary = document.getElementById("summary").value.trim();
+      var details = document.getElementById("details").value.trim();
+      var title = "[" + topic + "] " + summary;
+      var body = "**Topic:** " + topic + "\n\n**Details:**\n" + details;
+      var url = "https://github.com/juejue-byte/reachgate-site/issues/new?title="
+        + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
 </body>
 </html>
