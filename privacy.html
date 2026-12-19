@@ -26,32 +26,34 @@
   <main class="wrap">
     <div class="eyebrow">REACHGATE</div>
     <h1>Privacy Policy</h1>
-    <p class="date">Effective Date: December 15, 2026</p>
+    <p class="date">Effective Date: December 18, 2026</p>
 
     <section class="card">
-      <h2>1. 100% On-Device Architecture</h2>
-      <p>ReachGate is designed to operate completely on your iPhone without a user account or backend server. Your Inner Circle contacts, “Ask About” memory notes, check-in history, and Screen Time app selections are stored locally on your device using Apple SwiftData and your private App Group container.</p>
+      <h2>1. 100% On-Device Architecture (Zero Custom Backend)</h2>
+      <p>ReachGate operates without a user account, login, or custom backend server. Your Inner Circle contacts, contact photos, “Ask About” memory notes, check-in history, monthly Connection Receipts, and Screen Time app selections stay strictly on your iPhone inside Apple SwiftData and your private App Group container—never uploaded to our servers.</p>
     </section>
 
     <section class="card">
-      <h2>2. Contacts, Messages, Calls &amp; Voice Notes</h2>
-      <p><strong>Contacts:</strong> ReachGate uses Apple's one-off Contact Picker so you choose individual people manually. We never read, copy, or upload your full address book.</p>
+      <h2>2. Contacts, Messages, Calls, Photos &amp; Voice Notes</h2>
+      <p><strong>Contacts:</strong> ReachGate uses Apple's one-off Contact Picker so you choose individual people manually. We never request full address book permission and never copy or upload your contacts.</p>
       <p><strong>Messages &amp; Calls:</strong> ReachGate cannot read your iMessage, SMS, or WhatsApp conversations. It only observes Apple's local system completion callback (whether a composed message was sent or a call connected/rang) to unlock your apps.</p>
-      <p><strong>Voice Notes:</strong> Audio recorded for the optional Voice Note unlock is processed locally on-device and handed off via the iOS Share Sheet. Audio is never uploaded to our servers.</p>
+      <p><strong>Voice Notes &amp; Photos:</strong> Audio recorded for the optional Voice Note unlock is processed locally on-device and handed off via the iOS Share Sheet. Contact avatars and exported 9:16 Connection Receipts remain strictly on your device and are never uploaded.</p>
     </section>
 
     <section class="card">
-      <h2>3. Purchases, Paywall &amp; Tracking</h2>
-      <p>In-App Purchases and subscriptions are processed securely by Apple via StoreKit 2. When paywalls are served via Superwall, anonymous purchase status and your chosen onboarding distraction label (for example, “TikTok”) may be used solely to display the relevant paywall—never to track you across apps or websites (<code>NSPrivacyTracking = false</code>). We never see your payment card details and never sell or share personal data.</p>
+      <h2>3. Purchases, Paywall &amp; Zero Cross-App Tracking</h2>
+      <p>In-App Purchases and subscriptions are processed securely by Apple via StoreKit 2. We never see your payment card details, never collect IDFA, show zero ads, and never track you across apps or websites (<code>NSPrivacyTracking = false</code>).</p>
+      <p>To present subscription paywalls and measure anonymous paywall performance via <strong>Superwall</strong>, ReachGate transmits only non-personally-identifying data (not linked to your identity): anonymous purchase/entitlement status (<em>Purchase History</em>), an app-scoped anonymous device/vendor identifier (<em>Device ID</em>), paywall view and dismissal events (<em>Product Interaction</em>), and your fixed-choice onboarding answers such as your chosen distraction app label, daily scroll bracket, and general role label like “Mom” (<em>Other Data Types</em>). Personal contact names, phone numbers, messages, photos, and audio are never sent to Superwall.</p>
     </section>
 
     <section class="card">
-      <h2>4. Deleting Your Data &amp; Canceling Subscriptions</h2>
-      <p>Because all personal data lives locally on your iPhone, you can permanently wipe everything at any time via <strong>Settings → Reset All Local Data</strong> inside ReachGate, or by uninstalling the app.</p>
-      <p>Resetting local data or deleting the app does <strong>not</strong> cancel an active Apple subscription. Manage or cancel anytime at <a href="https://apps.apple.com/account/subscriptions">apps.apple.com/account/subscriptions</a> or in iOS <strong>Settings → Apple Account → Subscriptions</strong>.</p>
+      <h2>4. Retention, Deleting Your Data &amp; Canceling Subscriptions</h2>
+      <p><strong>Retention:</strong> ReachGate maintains no backend database and retains zero personal content on any server (0-day server retention for contacts, notes, audio, and photos). Anonymous paywall and subscription events sent to Superwall are governed by <a href="https://superwall.com/privacy">Superwall's Privacy Policy</a>, and StoreKit purchase records are maintained by Apple.</p>
+      <p><strong>Deleting Local Data:</strong> Because all personal data lives locally on your iPhone, you can permanently wipe everything (and clear all Screen Time shields) at any time via <strong>Settings → Reset All Local Data</strong> inside ReachGate, or by uninstalling the app.</p>
+      <p><strong>Subscriptions:</strong> Resetting local data or deleting the app does <strong>not</strong> cancel an active Apple subscription. Manage or cancel anytime at <a href="https://apps.apple.com/account/subscriptions">apps.apple.com/account/subscriptions</a> or in iOS <strong>Settings → Apple Account → Subscriptions</strong>.</p>
     </section>
 
-    <p style="margin-top:24px;"><a href="index.html">← Back to ReachGate</a> · <a href="support.html">Support</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple Standard EULA)</a></p>
+    <p style="margin-top:24px;"><a href="index.html">← Back to ReachGate</a> · <a href="support.html">Support Form</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple Standard EULA)</a></p>
   </main>
 </body>
 </html>
